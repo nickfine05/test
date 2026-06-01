@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bedrock Commerce — Roster Application</title>
+<meta name="description" content="Apply for the Bedrock Commerce creator agency roster. Strictly filtered for active operators." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper:   #0A0A0A;
+    --paper-2: #141413;
+    --ink:     #F2F1EB;
+    --ink-2:   #D8D6CC;
+    --mute:    #8C8A82;
+    --mute-2:  #6F6D66;
+    --rule:    #232321;
+    --rule-2:  #2E2E2B;
+    --accent:  #8A9A78;
+    --serif: "Source Serif 4", "Newsreader", Georgia, "Times New Roman", serif;
+    --sans:  "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono:  "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  /* Fixed grain — matches main site */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.012) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: overlay;
+  }
+
+  /* Top hairline rule across the page */
+  .topline {
+    position: relative; z-index: 2;
+    height: 1px; background: var(--rule);
+  }
+
+  /* Page wrapper — single, focused column */
+  .page {
+    position: relative; z-index: 2;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: clamp(40px, 7vw, 88px) clamp(24px, 5vw, 56px) clamp(56px, 7vw, 96px);
+  }
+
+  /* Brandmark + wordmark */
+  .wordmark {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.6vw, 24px);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: clamp(36px, 5vw, 56px);
+  }
+  .brand-mark {
+    width: 22px; height: 22px;
+    border: 1px solid currentColor;
+    position: relative;
+  }
+  .brand-mark::before, .brand-mark::after {
+    content: ""; position: absolute; background: currentColor;
+  }
+  .brand-mark::before { left: 0; right: 0; top: 50%; height: 1px; }
+  .brand-mark::after  { top: 0; bottom: 0; left: 50%; width: 1px; }
+
+  /* Header block */
+  .head {
+    text-align: center;
+    margin-bottom: clamp(36px, 4.5vw, 56px);
+  }
+  .head .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 18px;
+    display: block;
+  }
+  .head h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(34px, 4.6vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 auto;
+    max-width: 20ch;
+  }
+  .head h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .head .intro {
+    margin-top: 22px;
+    color: var(--ink-2);
+    font-size: 16.5px;
+    line-height: 1.55;
+    max-width: 42ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Form — flat, hairline borders, no radius */
+  .form {
+    display: flex; flex-direction: column;
+    background: transparent;
+    padding-top: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--rule);
+  }
+  .form .form-meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 6px;
+  }
+  .form-meta .step { color: var(--ink-2); }
+
+  .fields { display: flex; flex-direction: column; }
+
+  .form input[type="text"],
+  .form input[type="email"],
+  .form input[type="tel"],
+  .form input[type="url"],
+  .form input[type="number"],
+  .form select {
+    width: 100%;
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+    border-radius: 0;
+    padding: 22px 0;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .form input::placeholder {
+    color: rgba(255,255,255,0.35);
+    font-family: var(--mono);
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+  .form input:focus,
+  .form select:focus {
+    border-bottom-color: #ffffff;
+  }
+  .form select {
+    background-image:
+      linear-gradient(45deg,  transparent 50%, rgba(255,255,255,0.4) 50%),
+      linear-gradient(135deg, rgba(255,255,255,0.4) 50%, transparent 50%);
+    background-position: calc(100% - 14px) calc(50% - 2px), calc(100% - 9px) calc(50% - 2px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 28px;
+  }
+  .form select option {
+    background: var(--paper);
+    color: #ffffff;
+    font-family: var(--sans);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .form select option[disabled] { color: rgba(255,255,255,0.4); }
+  .form input[type="number"]::-webkit-outer-spin-button,
+  .form input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
+  .form input[type="number"] { -moz-appearance: textfield; }
+
+  /* Submit row */
+  .submit {
+    margin-top: 28px;
+    padding: 22px 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .submit:hover { color: var(--accent); border-top-color: var(--accent); }
+  .submit:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  .submit .arr {
+    width: 26px; height: 1px; background: currentColor;
+    position: relative; display: inline-block;
+    transition: width .15s ease;
+  }
+  .submit .arr::after {
+    content: ""; position: absolute; right: 0; top: -3px;
+    width: 7px; height: 7px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .submit:hover .arr { width: 36px; }
+
+  .status {
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    color: var(--mute);
+    min-height: 1em;
+  }
+  .status.is-ok    { color: var(--accent); }
+  .status.is-error { color: #B86B5A; }
+
+  /* Tiny page-foot — quiet, no nav */
+  .pagefoot {
+    margin-top: clamp(48px, 6vw, 72px);
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute-2);
+  }
+  .pagefoot span { color: var(--mute-2); }
+</style>
+</head>
+<body>
+
+<div class="topline" aria-hidden="true"></div>
+
+<main class="page">
+
+  <div class="wordmark" aria-label="Bedrock Commerce">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span>Bedrock Commerce</span>
+  </div>
+
+  <header class="head">
+    <span class="eyebrow">01 · Roster application</span>
+    <h1>Join the <em>roster.</em></h1>
+    <p class="intro">Apply for the creator agency roster. Strictly filtered for active creators. Applications are reviewed weekly.</p>
+  </header>
+
+  <form class="form" method="POST" id="roster-application" data-fs-id="xkoekndg" novalidate>
+
+    <div class="form-meta">
+      <span>Application</span>
+      <span class="step">8 fields · ~90 seconds</span>
+    </div>
+
+    <div class="fields">
+      <input type="text"   name="name"      placeholder="FULL NAME" required minlength="2" maxlength="80" autocomplete="name" />
+      <input type="email"  name="email"     placeholder="EMAIL ADDRESS" required maxlength="160" autocomplete="email" />
+      <input type="tel"    name="phone"     placeholder="PHONE NUMBER" required minlength="7" maxlength="24" pattern="[0-9+()\-.\s]{7,24}" autocomplete="tel" />
+      <input type="text"   name="handle"    placeholder="SOCIAL HANDLE (IG/TIKTOK)" required minlength="2" maxlength="60" pattern="[A-Za-z0-9_.@\-/ ]{2,60}" />
+      <select name="creator_type" required>
+        <option value="" disabled selected>SELECT YOUR CREATOR PROFILE</option>
+        <option value="tiktok_shop_affiliate">TikTok Shop Affiliate Operator</option>
+        <option value="ugc_creator">UGC Campaign Creator</option>
+        <option value="social_monetization">Social Media Account (Looking to Monetize Audience)</option>
+      </select>
+      <input type="url"    name="portfolio" placeholder="PORTFOLIO LINK / ACCOUNT LINK" required maxlength="300" pattern="https?://.+" />
+      <input type="text"   name="monthly_gmv" placeholder="MONTHLY TTS GMV ($) (OPTIONAL)" maxlength="40" inputmode="numeric" />
+      <input type="text"   name="gmv"       placeholder="YOUR RATE PER VIDEO ($) (OPTIONAL)" maxlength="40" inputmode="numeric" />
+      <!-- Honeypot — hidden from humans, bots tend to fill it -->
+      <input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
+    </div>
+
+    <button type="submit" class="submit" id="roster-submit">
+      <span class="submit-label">Submit Application</span>
+      <span class="arr" aria-hidden="true"></span>
+    </button>
+
+    <p class="status" id="roster-status" aria-live="polite"></p>
+  </form>
+
+  <footer class="pagefoot">
+    <span>Bedrock Commerce · Charleston, SC</span>
+    <span>Private Intake Portal</span>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    const form   = document.getElementById('roster-application');
+    const btn    = document.getElementById('roster-submit');
+    const label  = btn ? btn.querySelector('.submit-label') : null;
+    const status = document.getElementById('roster-status');
+    if (!form || !btn) return;
+
+    // Endpoint assembled at runtime — not present as a literal in markup.
+    const endpointHost = 'https://formspree.io/f/';
+    const endpoint     = endpointHost + (form.dataset.fsId || '');
+
+    let submitting = false;
+    let lastSubmitAt = 0;
+    const COOLDOWN_MS = 3000;
+
+    const setStatus = (msg, kind) => {
+      status.classList.remove('is-ok', 'is-error');
+      if (kind) status.classList.add(kind);
+      status.textContent = msg || '';
+    };
+
+    const lockSubmit = (locked, label_) => {
+      btn.disabled = locked;
+      btn.setAttribute('aria-busy', locked ? 'true' : 'false');
+      if (label && label_) label.textContent = label_;
+      btn.style.opacity = locked ? '0.55' : '';
+      btn.style.pointerEvents = locked ? 'none' : '';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (submitting) return;
+
+      // Rate-limit guard — prevent flood from rapid retries.
+      const now = Date.now();
+      if (now - lastSubmitAt < COOLDOWN_MS) {
+        setStatus('Hold on — wait a moment before resubmitting.', 'is-error');
+        return;
+      }
+      lastSubmitAt = now;
+
+      // Honeypot — silently drop bot submissions.
+      const honeypot = form.querySelector('input[name="company_website"]');
+      if (honeypot && honeypot.value.trim() !== '') {
+        setStatus('Received.', 'is-ok');
+        form.reset();
+        return;
+      }
+
+      // Native HTML5 validation — minlength, pattern, required, type=url.
+      if (!form.checkValidity()) {
+        setStatus('Complete every field correctly before submitting.', 'is-error');
+        form.reportValidity();
+        return;
+      }
+
+      submitting = true;
+      lockSubmit(true, 'Submitting…');
+      setStatus('Submitting…');
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form),
+        });
+        if (res.ok) {
+          form.reset();
+          setStatus('Received. We review applications weekly — expect a reply within 5 business days.', 'is-ok');
+          lockSubmit(true, 'Application submitted');
+        } else {
+          let detail = '';
+          try {
+            const data = await res.json();
+            if (data && data.errors && data.errors.length) {
+              detail = ' ' + data.errors.map(e => e.message).join(' ');
+            }
+          } catch (_) {}
+          setStatus('Submission failed.' + detail + ' Email hello@bedrockcommerce.com and we\u2019ll take it from there.', 'is-error');
+          submitting = false;
+          lockSubmit(false, 'Submit Application');
+        }
+      } catch (err) {
+        setStatus('Network error. Email hello@bedrockcommerce.com and we\u2019ll take it from there.', 'is-error');
+        submitting = false;
+        lockSubmit(false, 'Submit Application');
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
